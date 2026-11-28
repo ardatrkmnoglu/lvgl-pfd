@@ -1,13 +1,10 @@
-LV_DIR = /home/ardatrkmnoglu/Downloads/lv_port_linux/lvgl/src
 BUILD_DIR = bin
 
 CC = gcc
-CFLAGS = -I./ -I$(LV_DIR) -O3 -lSDL2 -lm -lstdc++ $(shell pkg-config --cflags freetype2) $(shell pkg-config --libs freetype2)
+CFLAGS = -I./ -O3 $(shell pkg-config --cflags freetype2 sdl2)
+LDFLAGS = -llvgl -llvgl_thorvg -lstdc++ $(shell pkg-config --libs freetype2 sdl2) -lm -lpthread
 
-LV_SRCS = $(shell find $(LV_DIR) -name "*.c" -o -name "*.cpp")
-APP_SRCS = pfd.c
-
-SRCS = $(APP_SRCS) $(LV_SRCS)
+SRCS = pfd.c
 OBJS = $(SRCS:.c=.o)
 
 TARGET = $(BUILD_DIR)/pfd_sim
@@ -16,7 +13,7 @@ all: $(TARGET)
 
 $(TARGET): $(OBJS)
 	@mkdir -p $(BUILD_DIR)
-	$(CC) -o $@ $^ $(CFLAGS)
+	$(CC) -o $@ $^ $(LDFLAGS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
