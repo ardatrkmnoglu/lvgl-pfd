@@ -12,7 +12,7 @@ static double current_speed = 0.0f;
 static double current_altitude = 0.0f;
 static double current_heading = 0.0f;
 static int current_status = 1;
-static int fltdir_enabled = 1;
+static int fltdir_enabled = 0;
 
 static char *status_msg1 = "FMC SPD";
 static char *status_msg2 = "LNAV";
@@ -868,7 +868,8 @@ int main() {
 	lv_obj_set_style_border_width(screen, 0, 0);
 	lv_obj_set_style_radius(screen, 0, 0);
 
-	lv_obj_add_flag(screen, LV_OBJ_FLAG_CLICKABLE);
+//	lv_obj_add_flag(screen, LV_OBJ_FLAG_CLICKABLE);    -> deprecated
+	lv_obj_set_clickable(screen, true);
 	lv_group_add_obj(g, screen);
 
 	lv_obj_add_event_cb(screen, pfd_draw, LV_EVENT_DRAW_MAIN, NULL);
