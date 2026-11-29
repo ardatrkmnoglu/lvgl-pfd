@@ -30,7 +30,7 @@ A Primary Flight Display (PFD) simulator written in C using [LVGL](https://lvgl.
 | [FreeType2](https://freetype.org/) | Runtime TrueType font rendering via `lv_freetype` |
 | [B612 / B612 Mono fonts](https://b612-font.com/) | Aerospace-grade monospaced typeface used for all labels |
 
-> LVGL is expected to be built as part of the `lv_port_linux` project. The default `LV_DIR` in the Makefile points to `~/Downloads/lv_port_linux/lvgl/src` — adjust this to match your local setup. If `lv_port_linux` is not installed, run `git submodule update --init` to clone it.
+> LVGL (v9.x) must be installed system-wide (headers in `/usr/local/include/lvgl`, `liblvgl.a` in `/usr/local/lib`). See [Installing LVGL](#installing-lvgl) below.
 
 ---
 
@@ -68,6 +68,32 @@ Edit [`config.h`](config.h) before building:
 
 ---
 
+## Installing LVGL
+
+The Makefile only compiles `pfd.c` and links against a system-wide LVGL install, so LVGL has to be built and installed once:
+
+```bash
+git clone --branch v9.6.0 https://github.com/lvgl/lvgl.git
+cp lvgl/lv_conf_template.h lv_conf.h   # then edit it, see below
+cmake -S lvgl -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLV_BUILD_CONF_PATH=$PWD/lv_conf.h
+cmake --build build -j
+sudo cmake --install build
+```
+
+Required `lv_conf.h` settings:
+
+| Option | Value | Why |
+|---|---|---|
+| `LV_USE_SDL` | `1` | SDL2 window and input |
+| `LV_USE_FREETYPE` | `1` | B612 fonts |
+| `LV_MEM_SIZE` | `(4 * 1024 * 1024U)` | The default 64 KB is too small for `SCALE 3` and crashes with a segfault |
+
+> If LVGL is added to a parent CMake project with `add_subdirectory`, also pass `-DLV_BUILD_INSTALL=ON`; otherwise `cmake --install` installs nothing.
+
+After changing `lv_conf.h`, rebuild and reinstall LVGL, then run `make clean && make`.
+
+---
+
 ## Building
 
 ```bash
@@ -82,14 +108,6 @@ make clean
 ```
 
 The compiled binary is placed at `bin/pfd_sim`.
-
-### Adjusting the LVGL path
-
-If your `lv_port_linux` checkout lives somewhere other than the default, override `LV_DIR` on the command line:
-
-```bash
-make LV_DIR=/path/to/lv_port_linux/lvgl/src
-```
 
 ---
 
@@ -145,6 +163,6 @@ lvgl-pfd/
 
 ## License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License**, see the [LICENSE](LICENSE) file for details.
 
 Copyright (c) 2026 Arda Türkmenoğlu
