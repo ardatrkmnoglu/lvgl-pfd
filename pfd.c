@@ -848,6 +848,12 @@ static void destroy_fonts() {
 }
 
 int main() {
+
+	if (SCALE <= 0) {
+		fprintf(stderr, "Error: Scale factor must be greater than zero.\n");
+		return 31;
+	}
+
 	lv_init();
 
 	init_fonts();
