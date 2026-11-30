@@ -36,7 +36,7 @@ A Primary Flight Display (PFD) simulator written in C using [LVGL](https://lvgl.
 
 ## Font Setup
 
-The project uses the **B612** and **B612 Mono** font families. Font paths are hard-coded in [`include/pfd.h`](include/pfd.h):
+The project uses the **B612** and **B612 Mono** font families. Font paths must be adjusted in [`config.h`](config.h) after installation:
 
 ```c
 #define PATH_REGULAR      "~/Documents/B612-Regular.ttf"
@@ -44,7 +44,7 @@ The project uses the **B612** and **B612 Mono** font families. Font paths are ha
 #define PATH_MONO_BOLD    "~/Documents/B612Mono-Bold.ttf"
 ```
 
-Download the fonts from the [B612 website](https://b612-font.com/) or install them via your package manager, then place them at the paths above (or update the `#define`s accordingly).
+Download the fonts from the [B612 website](https://b612-font.com/) or install them via your package manager, then update the `#define`s accordingly.
 
 ---
 
