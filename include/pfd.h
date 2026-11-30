@@ -89,10 +89,6 @@ static lv_font_t *font_b612_mono_bold_34 = NULL;
 static lv_font_t *font_b612_mono_bold_36 = NULL;
 static lv_font_t *font_b612_mono_bold_38 = NULL;
 
-#define PATH_REGULAR "/home/ardatrkmnoglu/Documents/B612-Regular.ttf"
-#define PATH_MONO_REGULAR "/home/ardatrkmnoglu/Documents/B612Mono-Regular.ttf"
-#define PATH_MONO_BOLD "/home/ardatrkmnoglu/Documents/B612Mono-Bold.ttf"
-
 #define FONT_TAPE ((SCR_WIDTH >= 1000) ? font_b612_mono_20 : font_b612_mono_10)
 #define FONT_TAPE_VAL ((SCR_WIDTH >= 1000) ? font_b612_mono_bold_24 : font_b612_mono_bold_12)
 #define FONT_LADDER ((SCR_WIDTH >= 1000) ? font_b612_mono_24 : font_b612_mono_12)
